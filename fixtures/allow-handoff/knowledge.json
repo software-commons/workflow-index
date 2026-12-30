@@ -1,0 +1,190 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "workflow-index-fixture-allow-handoff",
+  "edition": "0.1.0",
+  "source": "871afd732e8b9f6c8a747e8182c98f40fbad967d00124455987a83511a2cb914",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Permit the next actor to take a reviewed exception only after the prerequisite step and within the retry budget.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "workflow-index/allow-handoff",
+    "edition": "0.1.0",
+    "fields": {
+      "sender": "string",
+      "recipient": "string",
+      "requires": "string",
+      "retries": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "allow-handoff": {
+        "kind": "rule",
+        "explanation": "Permit the next actor to take a reviewed exception only after the prerequisite step and within the retry budget.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "sender": "string",
+          "recipient": "string",
+          "prior": "string",
+          "attempt": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "sender"
+                },
+                {
+                  "field": "sender"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "recipient"
+                },
+                {
+                  "field": "recipient"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "prior"
+                },
+                {
+                  "field": "requires"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "attempt"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "attempt"
+                },
+                {
+                  "field": "retries"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/allow-handoff/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/allow-handoff/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/allow-handoff/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "sender": {
+          "value": "intake",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "recipient": {
+          "value": "review",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "requires": {
+          "value": "check",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "retries": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "sender": {
+          "value": "intake",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "recipient": {
+          "value": "review",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "requires": {
+          "value": "check",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "retries": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

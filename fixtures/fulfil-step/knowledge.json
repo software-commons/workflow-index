@@ -1,0 +1,182 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "workflow-index-fixture-fulfil-step",
+  "edition": "0.1.0",
+  "source": "0e218c319c038612532d16b9d56128f33d60747d377b3721e3adb6b085a484d9",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "The named task accepts its direct operation or an authorized manual alternative when automation is unavailable.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "workflow-index/fulfil-step",
+    "edition": "0.1.0",
+    "fields": {
+      "task": "string",
+      "operation": "string",
+      "fallback": "string"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "fulfil-step": {
+        "kind": "rule",
+        "explanation": "The named task accepts its direct operation or an authorized manual alternative when automation is unavailable.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "task": "string",
+          "operation": "string",
+          "offline": "boolean",
+          "authorized": "boolean"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "task"
+                },
+                {
+                  "field": "task"
+                }
+              ]
+            },
+            {
+              "input": "authorized"
+            },
+            {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "not": [
+                        {
+                          "input": "offline"
+                        }
+                      ]
+                    },
+                    {
+                      "eq": [
+                        {
+                          "input": "operation"
+                        },
+                        {
+                          "field": "operation"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "input": "offline"
+                    },
+                    {
+                      "eq": [
+                        {
+                          "input": "operation"
+                        },
+                        {
+                          "field": "fallback"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/fulfil-step/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/fulfil-step/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/fulfil-step/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "task": {
+          "value": "verify",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "operation": {
+          "value": "match",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "fallback": {
+          "value": "manual",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "task": {
+          "value": "verify",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "operation": {
+          "value": "match",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "fallback": {
+          "value": "manual",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}
