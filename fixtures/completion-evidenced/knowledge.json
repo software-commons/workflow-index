@@ -1,0 +1,223 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "workflow-index-fixture-completion-evidenced",
+  "edition": "0.1.0",
+  "source": "019a224a1f31f0a3f9a5b3125f5c645efd14b059fd936e41d52149177a1ff3e8",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Require an execution trace and final receipt for the same run, process revision and target outcome. The receipt cannot precede the last step. A proposal alone leaves actual completion unknown.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "workflow-index/completion-evidenced",
+    "edition": "0.1.0",
+    "fields": {
+      "process": "string",
+      "outcome": "string",
+      "finalStep": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "completion-evidenced": {
+        "kind": "rule",
+        "explanation": "Require an execution trace and final receipt for the same run, process revision and target outcome. The receipt cannot precede the last step. A proposal alone leaves actual completion unknown.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "process": "string",
+          "traceKind": "string",
+          "run": "string",
+          "receiptRun": "string",
+          "outcome": "string",
+          "step": "integer",
+          "stepTick": "integer",
+          "receiptTick": "integer",
+          "revoked": "boolean"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "process"
+                },
+                {
+                  "field": "process"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "traceKind"
+                },
+                {
+                  "const": "execution"
+                }
+              ]
+            },
+            {
+              "not": [
+                {
+                  "eq": [
+                    {
+                      "input": "run"
+                    },
+                    {
+                      "const": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "run"
+                },
+                {
+                  "input": "receiptRun"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "outcome"
+                },
+                {
+                  "field": "outcome"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "step"
+                },
+                {
+                  "field": "finalStep"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "stepTick"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "stepTick"
+                },
+                {
+                  "input": "receiptTick"
+                }
+              ]
+            },
+            {
+              "not": [
+                {
+                  "input": "revoked"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/completion-evidenced/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/completion-evidenced/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/completion-evidenced/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "process": {
+          "value": "review-v3",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "outcome": {
+          "value": "approved",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "finalStep": {
+          "value": 4,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "process": {
+          "value": "review-v3",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "outcome": {
+          "value": "approved",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "finalStep": {
+          "value": 4,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}

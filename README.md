@@ -4,7 +4,7 @@ Workflow Index is intended to represent how work gets done and which combination
 
 ## Development status
 
-The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for allow-handoff, fulfil-step. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for allow-handoff, fulfil-step, timely-receipt, completion-evidenced. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Purpose
 

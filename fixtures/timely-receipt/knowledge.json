@@ -1,0 +1,194 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "workflow-index-fixture-timely-receipt",
+  "edition": "0.1.0",
+  "source": "c6574230bc79344e4499d921aca3de2ace13eb4dc1cc321338360dc3d4a8bb04",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Check whether the trace proves timely completion for the same case and recorded trigger tick. The deadline is inclusive. Missing trigger evidence leaves actual timeliness unknown.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "workflow-index/timely-receipt",
+    "edition": "0.1.0",
+    "fields": {
+      "caseKey": "string",
+      "event": "string",
+      "triggeredAt": "integer",
+      "deadline": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "timely-receipt": {
+        "kind": "rule",
+        "explanation": "Check whether the trace proves timely completion for the same case and recorded trigger tick. The deadline is inclusive. Missing trigger evidence leaves actual timeliness unknown.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "caseKey": "string",
+          "event": "string",
+          "hasTrigger": "boolean",
+          "startTick": "integer",
+          "completedAt": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "input": "hasTrigger"
+            },
+            {
+              "eq": [
+                {
+                  "input": "caseKey"
+                },
+                {
+                  "field": "caseKey"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "event"
+                },
+                {
+                  "field": "event"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "startTick"
+                },
+                {
+                  "field": "triggeredAt"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "startTick"
+                },
+                {
+                  "input": "completedAt"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "completedAt"
+                },
+                {
+                  "field": "deadline"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/timely-receipt/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/timely-receipt/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/timely-receipt/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "caseKey": {
+          "value": "case-7",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "event": {
+          "value": "received",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "triggeredAt": {
+          "value": 10,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "deadline": {
+          "value": 20,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "caseKey": {
+          "value": "case-7",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "event": {
+          "value": "received",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "triggeredAt": {
+          "value": 10,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "deadline": {
+          "value": 20,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}

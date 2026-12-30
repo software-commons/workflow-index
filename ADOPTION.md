@@ -19,6 +19,8 @@ Follow the one-step manual path and the multi-actor route. Reverse a handoff, om
 
 - [allow-handoff](fixtures/allow-handoff/knowledge.json) — Permit the next actor to take a reviewed exception only after the prerequisite step and within the retry budget. The conflict case disputes `recipient`.
 - [fulfil-step](fixtures/fulfil-step/knowledge.json) — The named task accepts its direct operation or an authorized manual alternative when automation is unavailable. The conflict case disputes `task`.
+- [timely-receipt](fixtures/timely-receipt/knowledge.json) — Check whether the trace proves timely completion for the same case and recorded trigger tick. The deadline is inclusive. Missing trigger evidence leaves actual timeliness unknown. The conflict case disputes `deadline`.
+- [completion-evidenced](fixtures/completion-evidenced/knowledge.json) — Require an execution trace and final receipt for the same run, process revision and target outcome. The receipt cannot precede the last step. A proposal alone leaves actual completion unknown. The conflict case disputes `finalStep`.
 
 The supported state models a premise inside a synthetic fixture only.
 Source is SHA-256 of the compact, sorted JSON array containing the records array

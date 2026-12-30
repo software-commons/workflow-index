@@ -1,0 +1,282 @@
+[
+  {
+    "operation": "completion-evidenced",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "process": "review-v3",
+      "traceKind": "execution",
+      "run": "run-2",
+      "receiptRun": "run-2",
+      "outcome": "approved",
+      "step": 4,
+      "stepTick": 10,
+      "receiptTick": 12,
+      "revoked": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "completion-evidenced",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "process": "review-v3",
+      "traceKind": "proposal",
+      "run": "run-2",
+      "receiptRun": "run-2",
+      "outcome": "approved",
+      "step": 4,
+      "stepTick": 10,
+      "receiptTick": 12,
+      "revoked": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "completion-evidenced",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "process": "review-v3",
+      "traceKind": "execution",
+      "run": "run-2",
+      "receiptRun": "run-2",
+      "outcome": "approved",
+      "step": 4,
+      "stepTick": 10,
+      "receiptTick": 10,
+      "revoked": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "completion-evidenced",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "process": "review-v3",
+      "traceKind": "execution",
+      "run": "run-2",
+      "receiptRun": "run-2",
+      "outcome": "approved",
+      "step": 4,
+      "stepTick": 10,
+      "receiptTick": 12,
+      "revoked": false
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "completion-evidenced",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "process": "review-v3",
+      "traceKind": "absent",
+      "run": "run-2",
+      "receiptRun": "run-2",
+      "outcome": "approved",
+      "step": 4,
+      "stepTick": 10,
+      "receiptTick": 12,
+      "revoked": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "completion-evidenced",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "process": "review-v3",
+      "traceKind": "execution",
+      "run": "run-2",
+      "receiptRun": "run-1",
+      "outcome": "approved",
+      "step": 4,
+      "stepTick": 10,
+      "receiptTick": 12,
+      "revoked": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "completion-evidenced",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "process": "review-v3",
+      "traceKind": "execution",
+      "run": "",
+      "receiptRun": "",
+      "outcome": "approved",
+      "step": 4,
+      "stepTick": 10,
+      "receiptTick": 12,
+      "revoked": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "completion-evidenced",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "process": "review-v2",
+      "traceKind": "execution",
+      "run": "run-2",
+      "receiptRun": "run-2",
+      "outcome": "approved",
+      "step": 4,
+      "stepTick": 10,
+      "receiptTick": 12,
+      "revoked": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "completion-evidenced",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "process": "review-v3",
+      "traceKind": "execution",
+      "run": "run-2",
+      "receiptRun": "run-2",
+      "outcome": "cancelled",
+      "step": 4,
+      "stepTick": 10,
+      "receiptTick": 12,
+      "revoked": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "completion-evidenced",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "process": "review-v3",
+      "traceKind": "execution",
+      "run": "run-2",
+      "receiptRun": "run-2",
+      "outcome": "approved",
+      "step": 3,
+      "stepTick": 10,
+      "receiptTick": 12,
+      "revoked": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "completion-evidenced",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "process": "review-v3",
+      "traceKind": "execution",
+      "run": "run-2",
+      "receiptRun": "run-2",
+      "outcome": "approved",
+      "step": 5,
+      "stepTick": 10,
+      "receiptTick": 12,
+      "revoked": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "completion-evidenced",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "process": "review-v3",
+      "traceKind": "execution",
+      "run": "run-2",
+      "receiptRun": "run-2",
+      "outcome": "approved",
+      "step": 4,
+      "stepTick": 10,
+      "receiptTick": 9,
+      "revoked": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "completion-evidenced",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "process": "review-v3",
+      "traceKind": "execution",
+      "run": "run-2",
+      "receiptRun": "run-2",
+      "outcome": "approved",
+      "step": 4,
+      "stepTick": -1,
+      "receiptTick": 12,
+      "revoked": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "completion-evidenced",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "process": "review-v3",
+      "traceKind": "execution",
+      "run": "run-2",
+      "receiptRun": "run-2",
+      "outcome": "approved",
+      "step": 4,
+      "stepTick": 10,
+      "receiptTick": 12,
+      "revoked": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

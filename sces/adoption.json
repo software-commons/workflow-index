@@ -57,6 +57,44 @@
         "derived"
       ],
       "targeted_review": true
+    },
+    "timely-receipt": {
+      "scope_dimensions": [
+        "process",
+        "task",
+        "branch",
+        "actor",
+        "case-key",
+        "event",
+        "triggered-at",
+        "deadline"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "completion-evidenced": {
+      "scope_dimensions": [
+        "process",
+        "task",
+        "branch",
+        "actor",
+        "outcome",
+        "final-step"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
     }
   }
 }
