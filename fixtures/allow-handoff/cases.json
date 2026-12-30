@@ -1,0 +1,62 @@
+[
+  {
+    "operation": "allow-handoff",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "sender": "intake",
+      "recipient": "review",
+      "prior": "check",
+      "attempt": 1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "allow-handoff",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "sender": "intake",
+      "recipient": "intake",
+      "prior": "check",
+      "attempt": 1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "allow-handoff",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "sender": "intake",
+      "recipient": "review",
+      "prior": "check",
+      "attempt": 2
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "allow-handoff",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "sender": "intake",
+      "recipient": "review",
+      "prior": "check",
+      "attempt": 1
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

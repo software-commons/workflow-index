@@ -1,0 +1,100 @@
+{
+  "policy": "SCES-1.0",
+  "policy_sha256": "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce",
+  "repository": "software-commons/workflow-index",
+  "mode": "index",
+  "predicates": {
+    "identity": {
+      "scope_dimensions": [
+        "process",
+        "task",
+        "branch",
+        "actor"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "allow-handoff": {
+      "scope_dimensions": [
+        "process",
+        "task",
+        "branch",
+        "actor",
+        "sender",
+        "recipient",
+        "requires",
+        "retries"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "fulfil-step": {
+      "scope_dimensions": [
+        "process",
+        "task",
+        "branch",
+        "actor",
+        "operation",
+        "fallback"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "timely-receipt": {
+      "scope_dimensions": [
+        "process",
+        "task",
+        "branch",
+        "actor",
+        "case-key",
+        "event",
+        "triggered-at",
+        "deadline"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "completion-evidenced": {
+      "scope_dimensions": [
+        "process",
+        "task",
+        "branch",
+        "actor",
+        "outcome",
+        "final-step"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    }
+  }
+}

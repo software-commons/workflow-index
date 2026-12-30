@@ -1,0 +1,62 @@
+[
+  {
+    "operation": "fulfil-step",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "task": "verify",
+      "operation": "match",
+      "offline": false,
+      "authorized": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "fulfil-step",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "verify",
+      "operation": "manual",
+      "offline": false,
+      "authorized": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "fulfil-step",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "task": "verify",
+      "operation": "manual",
+      "offline": true,
+      "authorized": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "fulfil-step",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "task": "verify",
+      "operation": "match",
+      "offline": false,
+      "authorized": true
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "operation": "timely-receipt",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "caseKey": "case-7",
+      "event": "received",
+      "hasTrigger": true,
+      "startTick": 10,
+      "completedAt": 15
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "timely-receipt",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "caseKey": "case-7",
+      "event": "received",
+      "hasTrigger": false,
+      "startTick": 10,
+      "completedAt": 15
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "timely-receipt",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "caseKey": "case-7",
+      "event": "received",
+      "hasTrigger": true,
+      "startTick": 10,
+      "completedAt": 20
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "timely-receipt",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "caseKey": "case-7",
+      "event": "received",
+      "hasTrigger": true,
+      "startTick": 10,
+      "completedAt": 15
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "timely-receipt",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "caseKey": "case-8",
+      "event": "received",
+      "hasTrigger": true,
+      "startTick": 10,
+      "completedAt": 15
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "timely-receipt",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "caseKey": "case-7",
+      "event": "queued",
+      "hasTrigger": true,
+      "startTick": 10,
+      "completedAt": 15
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "timely-receipt",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "caseKey": "case-7",
+      "event": "received",
+      "hasTrigger": true,
+      "startTick": 11,
+      "completedAt": 15
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "timely-receipt",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "caseKey": "case-7",
+      "event": "received",
+      "hasTrigger": true,
+      "startTick": 10,
+      "completedAt": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "timely-receipt",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "caseKey": "case-7",
+      "event": "received",
+      "hasTrigger": true,
+      "startTick": 10,
+      "completedAt": 10
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "timely-receipt",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "caseKey": "case-7",
+      "event": "received",
+      "hasTrigger": true,
+      "startTick": 10,
+      "completedAt": 21
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]
