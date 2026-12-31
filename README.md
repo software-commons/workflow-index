@@ -8,6 +8,10 @@ The [adopted review process](ADOPTION.md) includes executable, synthetic example
 
 [Run the offline walkthrough](examples/README.md) to compare manual fallback, exception handoffs, retry limits and receipt evidence. Each example shows which inputs changed and how to inspect the Engine trace.
 
+[Compare invoice routes](examples/invoice.md) with a pinned Task candidate
+and a Capability fixture. See how import acceptance, method eligibility,
+cancellation and observed completion can differ on one hypothetical attempt.
+
 [Explore the draft handoff study](research/README.md) to compare a first
 attempt, an interruption after branch creation and a retry with an open
 draft. The study models one pinned adoption procedure with hypothetical
