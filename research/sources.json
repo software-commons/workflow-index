@@ -1,0 +1,113 @@
+{
+  "repository": "software-commons/.github",
+  "commit": "5b3df0fffab317e1caae7eb3bbb731d7b2110079",
+  "committed": "2026-12-30T22:21:06-06:00",
+  "method": "Reopened local Git objects with git --no-replace-objects ls-tree and cat-file blob. Line numbers start at one. Half-open byte ranges start at zero and include any final line ending.",
+  "harness": "Codex Desktop",
+  "model": "GPT-6 (session instructions)",
+  "python": "3.12.16",
+  "git": "git version 2.47.1.windows.2",
+  "started": "2026-12-31T07:12:45.575495+00:00",
+  "sources": {
+    "guide": {
+      "path": "docs/adoption-automation.md",
+      "blob": "d27347ef879edf1f8cc75dc1065672a52d9ee2b0",
+      "sha256": "939e6b8e0422dc99477e7305c31f8695d151173b81ee0685f37c5559c4b78dfd",
+      "bytes": 8634,
+      "lines": [
+        28,
+        50
+      ],
+      "range": [
+        2782,
+        7673
+      ],
+      "range_sha256": "1c91f0415d0ae199485ccc880b94eb82337c9f631d48af1a18fc2686bb4265ac",
+      "retrieved_at": "2026-12-31T07:12:45.764699+00:00"
+    },
+    "workflow": {
+      "path": ".github/workflows/qualification-adopt.yml",
+      "blob": "af36756db99689d1b4225c1cf1f5b47d13f4ce90",
+      "sha256": "9f6f0580cd57797c4beb4b9efe2a2f5f9b120c9184c4cf2c8e1d3cea22da86dd",
+      "bytes": 1874,
+      "lines": [
+        1,
+        54
+      ],
+      "range": [
+        0,
+        1874
+      ],
+      "range_sha256": "9f6f0580cd57797c4beb4b9efe2a2f5f9b120c9184c4cf2c8e1d3cea22da86dd",
+      "retrieved_at": "2026-12-31T07:12:45.969513+00:00"
+    },
+    "script": {
+      "path": "tools/qualification/adopt.py",
+      "blob": "9c22d3d6afb90a015691dfbf572df8118681b445",
+      "sha256": "3fc126659a118804ea3cfa88177ab1666fa3b72fe681f41f78d11eb1112b38d4",
+      "bytes": 14549,
+      "lines": [
+        118,
+        281
+      ],
+      "range": [
+        5282,
+        14549
+      ],
+      "range_sha256": "0a3ba7433a04cfbf99dfdca9c46b055dea10d7228306a5d6698631fd30f02b28",
+      "retrieved_at": "2026-12-31T07:12:46.147846+00:00"
+    },
+    "tests": {
+      "path": "tests/qualification/test_adopt.py",
+      "blob": "548ff61a3ff34b2157c15e2daf9faa08f16d4d76",
+      "sha256": "29053f87b7955ed2695c16d90b2dfcfe2f22a3aace48795dda443de4a878896f",
+      "bytes": 7142,
+      "lines": [
+        78,
+        135
+      ],
+      "range": [
+        4181,
+        7142
+      ],
+      "range_sha256": "7b1cfaa592defd6a129e64a767d9a66f6e255e4b123e579c496e76a1d00fe7f2",
+      "retrieved_at": "2026-12-31T07:12:46.372866+00:00"
+    },
+    "credit": {
+      "path": "NOTICE",
+      "blob": "917d7c5cb923965f576243a158bc7e246a539b29",
+      "sha256": "df6d87541824e9439d9bdb82839c197672554147c28d095a7e072ba9e918f345",
+      "bytes": 562,
+      "lines": [
+        1,
+        13
+      ],
+      "range": [
+        0,
+        562
+      ],
+      "range_sha256": "df6d87541824e9439d9bdb82839c197672554147c28d095a7e072ba9e918f345",
+      "retrieved_at": "2026-12-31T07:12:46.576002+00:00"
+    },
+    "terms": {
+      "path": "LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "lines": [
+        1,
+        10
+      ],
+      "range": [
+        0,
+        319
+      ],
+      "range_sha256": "53d1aa94d4629bfbbcb37769a01b94d8efa2e071ded15232e4f8b3c9b35edb85",
+      "retrieved_at": "2026-12-31T07:12:46.764623+00:00"
+    }
+  },
+  "finished": "2026-12-31T07:12:46.765623+00:00",
+  "execution_sha256": "a31921381d9b25009a092ba17b8ccdef1fac3850624c096cd8321b5628f508af",
+  "capture_sha256": "c879bb40a98fe9023f7ca482acb682a7fec8d536b95b8fe3a7092bc18fb5758e",
+  "acquisition_sha256": "819cfb0b7c0b5df3a16d60c8135dc1bfe28776ac24a96a5a2afc49dc8e155f77"
+}
