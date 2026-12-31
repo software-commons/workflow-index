@@ -6,6 +6,8 @@ Workflow Index is intended to represent how work gets done and which combination
 
 The [adopted review process](ADOPTION.md) includes executable, synthetic examples for allow-handoff, fulfil-step, timely-receipt, completion-evidenced. The charter below describes intended coverage. Scientific review, qualification and distribution remain open.
 
+[Run the offline walkthrough](examples/README.md) to compare manual fallback, exception handoffs, retry limits and receipt evidence. Each example shows which inputs changed and how to inspect the Engine trace.
+
 ## Purpose
 
 Represent how work gets done and which combinations of abilities can achieve it. This domain merits independent stewardship because its identities, evidence, revisions, and maintenance cadence differ from those of its neighbors. A completed index should let a reader identify the relevant subject, distinguish its variants and conditions, trace its evidence, and understand where the answer is unknown.
