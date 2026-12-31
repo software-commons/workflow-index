@@ -8,6 +8,11 @@ The [adopted review process](ADOPTION.md) includes executable, synthetic example
 
 [Run the offline walkthrough](examples/README.md) to compare manual fallback, exception handoffs, retry limits and receipt evidence. Each example shows which inputs changed and how to inspect the Engine trace.
 
+[Explore the draft handoff study](research/README.md) to compare a first
+attempt, an interruption after branch creation and a retry with an open
+draft. The study models one pinned adoption procedure with hypothetical
+inputs. It cannot establish that a draft exists or authorize a change.
+
 ## Purpose
 
 Represent how work gets done and which combinations of abilities can achieve it. This domain merits independent stewardship because its identities, evidence, revisions, and maintenance cadence differ from those of its neighbors. A completed index should let a reader identify the relevant subject, distinguish its variants and conditions, trace its evidence, and understand where the answer is unknown.
